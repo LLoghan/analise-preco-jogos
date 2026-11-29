@@ -45,3 +45,30 @@ mapa_nomes = {
 
 df_plot = df.rename(columns=mapa_nomes)
 plataformas = list(mapa_nomes.values())
+
+def jogo_espec():
+    df_plot[plataformas] = df_plot[plataformas].replace('Não disponível', np.nan)
+    jogo = input("Digite o nome do jogo: ")
+    procura = df_plot[df_plot['Jogo'] == jogo]
+    while procura.empty:
+        jogo = input("Jogo não encontrado. Digite novamente: ")
+        procura = df_plot[df_plot['Jogo'] == jogo]
+
+    precos = procura[plataformas].iloc[0].dropna()
+
+    fig, graf = plt.subplots(figsize=(14, 6))
+    barras = graf.bar(
+        precos.index,
+        precos.values,
+        color=['#FF1E56', '#FF5722', '#FF9800', '#E91E63', '#D500F9'],
+        edgecolor='black'
+    )
+    graf.set_title(f'Comparação de preços de jogo único: {jogo}', fontsize=12, fontweight='bold')
+    graf.set_xlabel('Plataformas')
+    graf.set_ylabel('Preço (R$)')
+    graf.grid(axis='y', linestyle='--', alpha=0.5)
+    graf.bar_label(barras, fmt='%.2f', padding=2)
+    plt.tight_layout()
+    nome_arquivo = re.sub(r'[\\/*?:"<>|]', '_', jogo)
+    plt.savefig(f'grafico_{nome_arquivo}.png', dpi=300, bbox_inches='tight')
+    plt.show()
