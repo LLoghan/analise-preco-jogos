@@ -72,3 +72,80 @@ def jogo_espec():
     nome_arquivo = re.sub(r'[\\/*?:"<>|]', '_', jogo)
     plt.savefig(f'grafico_{nome_arquivo}.png', dpi=300, bbox_inches='tight')
     plt.show()
+
+def cat():
+    categorias = df_plot['Categoria'].value_counts()
+    plt.figure(figsize=(8, 6))
+    plt.gcf().patch.set_facecolor('white')
+    cores_pizza = plt.cm.tab20(np.linspace(0, 1, len(categorias)))
+    wedges, texts, autotexts = plt.pie(
+        categorias,
+        labels=categorias.index,
+        autopct='%1.1f%%',
+        startangle=140,
+        colors=cores_pizza,
+        pctdistance=0.75,
+        wedgeprops=dict(edgecolor='white', linewidth=2)
+    )
+    for text in texts:
+        text.set_fontweight('bold')
+        text.set_fontsize(11)
+    for autotext in autotexts:
+        autotext.set_color('white')
+        autotext.set_fontweight('bold')
+        autotext.set_fontsize(10)
+    plt.title('Distribuição dos Jogos por Gênero', fontweight='bold', fontsize=12)
+    plt.tight_layout()
+    plt.savefig('grafico_generos_pizza.png', dpi=300, bbox_inches='tight')
+    plt.show()
+
+    top_generos = df_plot['Categoria'].value_counts().head(5)
+    fig, ax = plt.subplots(figsize=(10, 6))
+    fig.patch.set_facecolor('white')
+    cores_generos = ['#FF1E56', '#FF5722', '#FF9800', '#E91E63', '#D500F9']
+    bars = ax.bar(
+        top_generos.index,
+        top_generos.values,
+        color=cores_generos[:len(top_generos)],
+        edgecolor='black',
+        linewidth=1.2,
+        width=0.55
+    )
+    ax.set_title('Top 5 Gêneros com Mais Jogos', fontweight='bold', fontsize=12)
+    ax.set_ylabel('Quantidade de Jogos', fontweight='bold')
+    ax.set_xlabel('Gênero', fontweight='bold')
+    ax.grid(axis='y', linestyle='--', alpha=0.5)
+    ax.bar_label(bars, padding=3, fontweight='bold')
+    plt.tight_layout()
+    plt.savefig('grafico_top_generos.png', dpi=300, bbox_inches='tight')
+    plt.show()
+
+    quantidade_generos = df_plot['Categoria'].value_counts()
+    cores_conjuntos = plt.cm.tab20(np.linspace(0, 1, len(quantidade_generos)))
+    plt.figure(figsize=(10, 6))
+    plt.gcf().patch.set_facecolor('white')
+    plt.scatter(
+        quantidade_generos.index,
+        quantidade_generos.values,
+        s=quantidade_generos.values * 18,
+        color=cores_conjuntos,
+        alpha=0.9,
+        edgecolors='black',
+        linewidth=2
+    )
+    for genero, valor in quantidade_generos.items():
+        plt.annotate(
+            f'{valor} jogos',
+            (genero, valor),
+            textcoords='offset points',
+            xytext=(0, 20),
+            ha='center',
+            fontweight='bold'
+        )
+    plt.title('Distribuição e Quantidade de Jogos por Gênero', fontweight='bold', fontsize=13)
+    plt.xlabel('Gênero', fontweight='bold')
+    plt.ylabel('Quantidade de Jogos', fontweight='bold')
+    plt.grid(True, linestyle='--', alpha=0.5)
+    plt.tight_layout()
+    plt.savefig('grafico_conjuntos_generos.png', dpi=300, bbox_inches='tight')
+    plt.show()
