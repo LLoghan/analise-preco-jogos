@@ -245,3 +245,39 @@ def geral():
     plt.tight_layout()
     plt.savefig('grafico_conjuntos_vivido.png', dpi=300, bbox_inches='tight')
     plt.show()
+
+def opcao():
+    print("========= Comparador de preços de jogos =========")
+    print("|-> Escolha uma opção")
+    print("[1] Comparar preço de jogo específico")
+    print("[2] Comparar quantidade por categoria")
+    print("[3] Comparar preço por plataforma")
+    escolha = input()
+    check = 's'
+    while check != 'n':
+        while True:
+            try:
+                escolha = int(escolha)
+                if escolha < 1 or escolha > 3:
+                    check = f'{escolha}'
+                    escolha = 'x'
+                else:
+                    check = 'n'
+                    break
+            except ValueError:
+                print("|-> Escolha uma opção válida")
+                print("[1] Comparar preço de jogo específico")
+                print("[2] Comparar quantidade por gênero")
+                print("[3] Comparar preço por plataforma")
+                escolha = input()
+    match escolha:
+        case 1:
+            jogo_espec()
+        case 2:
+            cat()
+        case 3:
+            geral()
+    opcao()
+
+if __name__ == "__main__":
+    opcao()
